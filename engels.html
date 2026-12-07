@@ -357,10 +357,13 @@
         Een klein spelfoutje is niet erg: dat telt gewoon als goed! 😊
       </p>
 
-      <h2 class="section-title">1. Wat wil je oefenen?</h2>
+      <h2 class="section-title">1. Kies je les</h2>
+      <div class="option-grid" id="lessonOptions" role="group" aria-label="Kies welke les je wilt oefenen"></div>
+
+      <h2 class="section-title">2. Wat wil je oefenen?</h2>
       <div class="option-grid" id="modeOptions" role="group" aria-label="Kies wat je wilt oefenen"></div>
 
-      <h2 class="section-title">2. Welke kant op?</h2>
+      <h2 class="section-title">3. Welke kant op?</h2>
       <div class="option-grid" id="directionOptions" role="group" aria-label="Kies de vertaalrichting"></div>
 
       <div class="start-row">
@@ -421,89 +424,217 @@
 
   <script>
     // The first entry in each answer list is shown; the other entries are also accepted.
-    const WORDS = [
-      { en: ['colour', 'color'], nl: ['kleur'] },
-      { en: ['awkward'], nl: ['ongemakkelijk'] },
-      { en: ['clumsy'], nl: ['onhandig'] },
-      { en: ['messy'], nl: ['slordig', 'rommelig'], nlShow: 'slordig, rommelig' },
-      { en: ['impatient'], nl: ['ongeduldig'] },
-      { en: ['shy'], nl: ['verlegen'] },
-      { en: ['serious'], nl: ['serieus'] },
-      { en: ['talkative'], nl: ['spraakzaam'] },
-      { en: ['patient'], nl: ['geduldig'] },
-      { en: ['surname'], nl: ['achternaam'] },
-      { en: ['country'], nl: ['land'] },
-      { en: ['first name'], nl: ['voornaam'] },
-      { en: ['kind of music'], nl: ['soort muziek'] },
-      { en: ['easy'], nl: ['makkelijk', 'gemakkelijk'] },
-      { en: ['usually'], nl: ['meestal'] },
-      { en: ['keeping secrets', 'keep secrets'], nl: ['geheimen bewaren'] },
-      { en: ['singer'], nl: ['zanger', 'zangeres'] },
-      { en: ['musician'], nl: ['muzikant'] },
-      { en: ['enthusiastic'], nl: ['enthousiast'] },
-    ];
-
-    const PHRASES = [
-      { en: ['Do you play football?'], nl: ['Speel jij voetbal?'] },
-      { en: ['Do you have any siblings?'], nl: ['Heb je broers of zussen?', 'Heb je broers en zussen?'] },
-      { en: ['What are you good at?'], nl: ['Waar ben je goed in?'] },
-      { en: ['What do you like doing in your free time?'], nl: ['Wat doe jij graag in je vrije tijd?'] },
-      { en: ['What do you want to be when you grow up?'], nl: ['Wat wil je later worden?'] },
-      { en: ['What is your favourite food?'], nl: ['Wat is jouw lievelingseten?'] },
-      { en: ['When is your birthday?'], nl: ['Wanneer ben je jarig?'] },
-      { en: ['Where do you come from?'], nl: ['Waar kom je vandaan?'] },
-    ];
-
-    // *word* marks the bold preposition in the sentence.
-    const PREPOSITIONS = [
-      {
-        en: ['after'], nl: ['na'],
-        enSentence: 'We can play together *after* lunch.',
-        nlSentence: 'We kunnen *na* de lunch samen spelen.',
+    // *word* marks the highlighted part in sentence-based exercises.
+    const LESSONS = {
+      song2: {
+        label: '🎵 Song 2 – Azizam',
+        info: 'Ed Sheeran • Eten & It is / They are',
+        words: [
+          { en: ['tomato'], nl: ['tomaat'] },
+          { en: ['carrot'], nl: ['wortel'] },
+          { en: ['pepper'], nl: ['paprika'] },
+          { en: ['lettuce'], nl: ['sla'] },
+          { en: ['cucumber'], nl: ['komkommer'] },
+          { en: ['beef'], nl: ['rundvlees'] },
+          { en: ['chicken'], nl: ['kip'] },
+          { en: ['cheese'], nl: ['kaas'] },
+          { en: ['crunchy'], nl: ['knapperig'] },
+          { en: ['sweet'], nl: ['zoet'] },
+          { en: ['sour'], nl: ['zuur'] },
+          { en: ['soft'], nl: ['zacht'] },
+          { en: ['hard'], nl: ['hard'] },
+          { en: ['creamy'], nl: ['romig'] },
+          { en: ['spicy'], nl: ['pittig'] },
+          { en: ['greasy'], nl: ['vettig'] },
+          { en: ['smelly'], nl: ['stinkend'] },
+          { en: ['meatballs'], nl: ['gehaktballetjes', 'gehaktballen'] },
+          { en: ['mashed potatoes'], nl: ['aardappelpuree'] },
+          { en: ['boil'], nl: ['koken'] },
+          { en: ['bake'], nl: ['bakken'] },
+          { en: ['cut'], nl: ['snijden'] },
+          { en: ['piece'], nl: ['stukje', 'stuk'] },
+        ],
+        phrases: [
+          { en: ['You can fill tacos with beef or chicken.'], nl: ["Je kunt taco's vullen met rundvlees of kip."] },
+          { en: ['Most pizzas have a crunchy crust.'], nl: ["De meeste pizza's hebben een knapperige korst."] },
+          {
+            en: ['To make pancakes you need milk, butter and flour.'],
+            nl: ['Om pannenkoeken te maken heb je melk, boter en meel nodig.'],
+          },
+          {
+            en: ['This green salad has lettuce, cucumber and a lemon dressing.'],
+            nl: ['In deze groene salade zit sla, komkommer en een dressing met citroen.'],
+          },
+          { en: ['You can eat it with your hands.'], nl: ['Je kunt het met je handen eten.'] },
+          { en: ['It tastes delicious.'], nl: ['Het smaakt heerlijk.'] },
+          { en: ['It is very healthy.'], nl: ['Het is heel gezond.'] },
+          { en: ['Everyone likes it.'], nl: ['Iedereen vindt het lekker.'] },
+          {
+            en: ['You can eat it with different vegetables.'],
+            nl: ['Je kunt het met verschillende groenten eten.'],
+          },
+        ],
+        extra: {
+          key: 'grammar',
+          type: 'grammar',
+          label: '🧩 It is / They are',
+          infoPrefix: 'Vertaal het dikgedrukte deel',
+          questionPrompt: to => `Vertaal het dikgedrukte deel naar het ${LANG_NAME[to]}:`,
+          items: [
+            {
+              en: ['It is', "It's"],
+              enShow: "It is (of It's)",
+              nl: ['Het is'],
+              enSentence: '*It is* red and a bit sour.',
+              nlSentence: '*Het is* rood en een beetje zuur.',
+            },
+            {
+              en: ['It is not', "It's not", "It isn't"],
+              enShow: "It is not (of It's not)",
+              nl: ['Het is niet'],
+              enSentence: '*It is not* hard.',
+              nlSentence: '*Het is niet* hard.',
+            },
+            {
+              en: ['They are', "They're"],
+              enShow: "They are (of They're)",
+              nl: ['Ze zijn'],
+              enSentence: '*They are* orange and crunchy.',
+              nlSentence: '*Ze zijn* oranje en knapperig.',
+            },
+            {
+              en: ['They are not', "They're not", "They aren't"],
+              enShow: "They are not (of They're not)",
+              nl: ['Ze zijn niet'],
+              enSentence: '*They are not* sour.',
+              nlSentence: '*Ze zijn niet* zuur.',
+            },
+            {
+              en: ['It is', "It's"],
+              enShow: "It is (of It's)",
+              nl: ['Het is'],
+              enSentence: '*It is* soft and creamy.',
+              nlSentence: '*Het is* zacht en romig.',
+            },
+            {
+              en: ['It is not', "It's not", "It isn't"],
+              enShow: "It is not (of It's not)",
+              nl: ['Het is niet'],
+              enSentence: '*It is not* spicy.',
+              nlSentence: '*Het is niet* pittig.',
+            },
+            {
+              en: ['They are', "They're"],
+              enShow: "They are (of They're)",
+              nl: ['Ze zijn'],
+              enSentence: '*They are* sweet and crunchy.',
+              nlSentence: '*Ze zijn* zoet en knapperig.',
+            },
+            {
+              en: ['They are not', "They're not", "They aren't"],
+              enShow: "They are not (of They're not)",
+              nl: ['Ze zijn niet'],
+              enSentence: '*They are not* greasy.',
+              nlSentence: '*Ze zijn niet* vettig.',
+            },
+          ],
+        },
       },
-      {
-        en: ['at'], nl: ['om'],
-        enSentence: 'Let’s meet *at* 2 pm.',
-        nlSentence: 'Laten we *om* 2 uur afspreken.',
+      song1: {
+        label: '🎵 Song 1 – Les 1',
+        info: 'Persoonlijkheid & voorzetsels van tijd',
+        words: [
+          { en: ['colour', 'color'], nl: ['kleur'] },
+          { en: ['awkward'], nl: ['ongemakkelijk'] },
+          { en: ['clumsy'], nl: ['onhandig'] },
+          { en: ['messy'], nl: ['slordig', 'rommelig'], nlShow: 'slordig, rommelig' },
+          { en: ['impatient'], nl: ['ongeduldig'] },
+          { en: ['shy'], nl: ['verlegen'] },
+          { en: ['serious'], nl: ['serieus'] },
+          { en: ['talkative'], nl: ['spraakzaam'] },
+          { en: ['patient'], nl: ['geduldig'] },
+          { en: ['surname'], nl: ['achternaam'] },
+          { en: ['country'], nl: ['land'] },
+          { en: ['first name'], nl: ['voornaam'] },
+          { en: ['kind of music'], nl: ['soort muziek'] },
+          { en: ['easy'], nl: ['makkelijk', 'gemakkelijk'] },
+          { en: ['usually'], nl: ['meestal'] },
+          { en: ['keeping secrets', 'keep secrets'], nl: ['geheimen bewaren'] },
+          { en: ['singer'], nl: ['zanger', 'zangeres'] },
+          { en: ['musician'], nl: ['muzikant'] },
+          { en: ['enthusiastic'], nl: ['enthousiast'] },
+        ],
+        phrases: [
+          { en: ['Do you play football?'], nl: ['Speel jij voetbal?'] },
+          { en: ['Do you have any siblings?'], nl: ['Heb je broers of zussen?', 'Heb je broers en zussen?'] },
+          { en: ['What are you good at?'], nl: ['Waar ben je goed in?'] },
+          { en: ['What do you like doing in your free time?'], nl: ['Wat doe jij graag in je vrije tijd?'] },
+          { en: ['What do you want to be when you grow up?'], nl: ['Wat wil je later worden?'] },
+          { en: ['What is your favourite food?'], nl: ['Wat is jouw lievelingseten?'] },
+          { en: ['When is your birthday?'], nl: ['Wanneer ben je jarig?'] },
+          { en: ['Where do you come from?'], nl: ['Waar kom je vandaan?'] },
+        ],
+        extra: {
+          key: 'prepositions',
+          type: 'prep',
+          label: '⏰ Voorzetsels van tijd',
+          infoPrefix: 'Vertaal het dikgedrukte woord',
+          questionPrompt: to => `Vertaal het dikgedrukte woord naar het ${LANG_NAME[to]}:`,
+          items: [
+            {
+              en: ['after'], nl: ['na'],
+              enSentence: 'We can play together *after* lunch.',
+              nlSentence: 'We kunnen *na* de lunch samen spelen.',
+            },
+            {
+              en: ['at'], nl: ['om'],
+              enSentence: 'Let’s meet *at* 2 pm.',
+              nlSentence: 'Laten we *om* 2 uur afspreken.',
+            },
+            {
+              en: ['before'], nl: ['voor'],
+              enSentence: 'Let’s go swimming *before* dinner.',
+              nlSentence: 'Laten we *voor* het avondeten gaan zwemmen.',
+            },
+            {
+              en: ['during'], nl: ['tijdens'],
+              enSentence: 'We can talk *during* our walk home.',
+              nlSentence: 'We kunnen praten *tijdens* onze wandeling naar huis.',
+            },
+            {
+              en: ['on'], nl: ['op'],
+              enSentence: 'I always play football *on* Saturdays.',
+              nlSentence: 'Ik speel altijd voetbal *op* zaterdag.',
+            },
+            {
+              en: ['until', 'till'], nl: ['tot'],
+              enSentence: 'They stayed *until* the end of the concert.',
+              nlSentence: 'Ze bleven *tot* het einde van het concert.',
+            },
+          ],
+        },
       },
-      {
-        en: ['before'], nl: ['voor'],
-        enSentence: 'Let’s go swimming *before* dinner.',
-        nlSentence: 'Laten we *voor* het avondeten gaan zwemmen.',
-      },
-      {
-        en: ['during'], nl: ['tijdens'],
-        enSentence: 'We can talk *during* our walk home.',
-        nlSentence: 'We kunnen praten *tijdens* onze wandeling naar huis.',
-      },
-      {
-        en: ['on'], nl: ['op'],
-        enSentence: 'I always play football *on* Saturdays.',
-        nlSentence: 'Ik speel altijd voetbal *op* zaterdag.',
-      },
-      {
-        en: ['until', 'till'], nl: ['tot'],
-        enSentence: 'They stayed *until* the end of the concert.',
-        nlSentence: 'Ze bleven *tot* het einde van het concert.',
-      },
-    ];
+    };
 
     const tag = (list, type) => list.map(item => ({ ...item, type }));
 
-    const MODES = {
-      words: { label: '📝 Woorden', info: `Words to know (${WORDS.length})`, items: () => tag(WORDS, 'word') },
-      phrases: { label: '💬 Zinnen', info: `Phrases (${PHRASES.length})`, items: () => tag(PHRASES, 'phrase') },
-      prepositions: {
-        label: '⏰ Voorzetsels van tijd',
-        info: `Vertaal het dikgedrukte woord (${PREPOSITIONS.length})`,
-        items: () => tag(PREPOSITIONS, 'prep'),
-      },
-      all: {
-        label: '🌟 Alles',
-        info: `Alles door elkaar (${WORDS.length + PHRASES.length + PREPOSITIONS.length})`,
-        items: () => [...tag(WORDS, 'word'), ...tag(PHRASES, 'phrase'), ...tag(PREPOSITIONS, 'prep')],
-      },
-    };
+    function getModes(lesson) {
+      const { words, phrases, extra } = lesson;
+      return {
+        words: { label: '📝 Woorden', info: `Words to know (${words.length})`, items: () => tag(words, 'word') },
+        phrases: { label: '💬 Zinnen', info: `Phrases (${phrases.length})`, items: () => tag(phrases, 'phrase') },
+        extra: {
+          label: extra.label,
+          info: `${extra.infoPrefix} (${extra.items.length})`,
+          items: () => tag(extra.items, extra.type),
+        },
+        all: {
+          label: '🌟 Alles',
+          info: `Alles door elkaar (${words.length + phrases.length + extra.items.length})`,
+          items: () => [...tag(words, 'word'), ...tag(phrases, 'phrase'), ...tag(extra.items, extra.type)],
+        },
+      };
+    }
 
     const DIRECTIONS = {
       mixed: { label: '🔀 Door elkaar', info: 'Engels én Nederlands' },
@@ -526,10 +657,25 @@
 
     // ---------- Lenient answer checking ----------
 
-    const EN_WORD_MAP = { color: 'colour', favorite: 'favourite', whats: 'what is', till: 'until' };
-    const NL_WORD_MAP = { jij: 'je', jouw: 'je', gemakkelijk: 'makkelijk' };
+    const EN_WORD_MAP = {
+      color: 'colour',
+      favorite: 'favourite',
+      whats: 'what is',
+      till: 'until',
+      its: 'it is',
+      theyre: 'they are',
+      isnt: 'is not',
+      arent: 'are not',
+    };
+    const NL_WORD_MAP = {
+      jij: 'je',
+      jouw: 'je',
+      gemakkelijk: 'makkelijk',
+      kan: 'kunt',
+      zij: 'ze',
+    };
 
-    const KNOWN_ANSWERS = { en: new Set(), nl: new Set() };
+    const KNOWN_ANSWERS_BY_LESSON = {};
 
     function normalize(text, lang) {
       const map = lang === 'en' ? EN_WORD_MAP : NL_WORD_MAP;
@@ -571,26 +717,31 @@
     }
 
     // Returns 'exact', 'close' or 'wrong'.
-    function checkAnswer(input, answers, lang) {
+    function checkAnswer(input, answers, lang, lessonKey = selectedLesson) {
       const given = normalize(input, lang);
       if (!given) return 'wrong';
       const givenCompact = given.replace(/ /g, '');
       const targets = answers.map(answer => normalize(answer, lang).replace(/ /g, ''));
       if (targets.includes(givenCompact)) return 'exact';
       // A different word from the list (e.g. "geduldig" for "ongeduldig") is not a spelling slip.
-      if (KNOWN_ANSWERS[lang].has(givenCompact)) return 'wrong';
+      if (KNOWN_ANSWERS_BY_LESSON[lessonKey][lang].has(givenCompact)) return 'wrong';
       const close = targets.some(target => editDistance(givenCompact, target) <= allowedTypos(target.length));
       return close ? 'close' : 'wrong';
     }
 
-    [...WORDS, ...PHRASES, ...PREPOSITIONS].forEach(item => {
-      ['en', 'nl'].forEach(lang => {
-        item[lang].forEach(answer => KNOWN_ANSWERS[lang].add(normalize(answer, lang).replace(/ /g, '')));
+    Object.entries(LESSONS).forEach(([key, lesson]) => {
+      const known = { en: new Set(), nl: new Set() };
+      [...lesson.words, ...lesson.phrases, ...lesson.extra.items].forEach(item => {
+        ['en', 'nl'].forEach(lang => {
+          item[lang].forEach(answer => known[lang].add(normalize(answer, lang).replace(/ /g, '')));
+        });
       });
+      KNOWN_ANSWERS_BY_LESSON[key] = known;
     });
 
     // ---------- Quiz state ----------
 
+    let selectedLesson = 'song2';
     let selectedMode = 'words';
     let selectedDirection = 'mixed';
     let queue = [];
@@ -639,6 +790,11 @@
       });
     }
 
+    function renderModeOptions() {
+      const modes = getModes(LESSONS[selectedLesson]);
+      renderOptions('modeOptions', modes, () => selectedMode, key => { selectedMode = key; });
+    }
+
     function showStart() {
       clearTimeout(advanceTimer);
       clearConfetti();
@@ -647,7 +803,11 @@
       $('startScreen').classList.remove('hidden');
       $('score').classList.add('hidden');
       $('menuBtn').classList.add('hidden');
-      renderOptions('modeOptions', MODES, () => selectedMode, key => { selectedMode = key; });
+      renderOptions('lessonOptions', LESSONS, () => selectedLesson, key => {
+        selectedLesson = key;
+        renderModeOptions();
+      });
+      renderModeOptions();
       renderOptions('directionOptions', DIRECTIONS, () => selectedDirection, key => { selectedDirection = key; });
     }
 
@@ -657,7 +817,8 @@
       $('celebration').classList.add('hidden');
       $('resultGif').hidden = true;
 
-      const items = shuffle(MODES[selectedMode].items());
+      const modes = getModes(LESSONS[selectedLesson]);
+      const items = shuffle(modes[selectedMode].items());
       // In mixed mode, half of the questions start in English and half in Dutch, in random order.
       const languages = shuffle(items.map((_, index) => (index % 2 === 0 ? 'en' : 'nl')));
       queue = items.map((item, index) => ({
@@ -689,7 +850,13 @@
       });
     }
 
-    const displayAnswer = (item, lang) => (lang === 'nl' && item.nlShow ? item.nlShow : item[lang][0]);
+    const displayAnswer = (item, lang) => {
+      if (lang === 'en' && item.enShow) return item.enShow;
+      if (lang === 'nl' && item.nlShow) return item.nlShow;
+      return item[lang][0];
+    };
+
+    const isSentenceItem = item => Boolean(item.enSentence);
 
     function nextQuestion() {
       clearTimeout(advanceTimer);
@@ -703,6 +870,7 @@
       answered = false;
       const { item, from } = current;
       const to = from === 'en' ? 'nl' : 'en';
+      const lesson = LESSONS[selectedLesson];
 
       $('directionLabel').textContent = `${LANG_NAME[from]} → ${LANG_NAME[to]}`;
       const prompt = $('prompt');
@@ -710,8 +878,8 @@
       prompt.lang = from;
       prompt.classList.toggle('sentence', item.type !== 'word');
 
-      if (item.type === 'prep') {
-        $('questionLabel').textContent = `Vertaal het dikgedrukte woord naar het ${LANG_NAME[to]}:`;
+      if (isSentenceItem(item)) {
+        $('questionLabel').textContent = lesson.extra.questionPrompt(to);
         appendSentence(prompt, from === 'en' ? item.enSentence : item.nlSentence, 'mark');
       } else {
         $('questionLabel').textContent = item.type === 'phrase'
@@ -752,7 +920,7 @@
       const to = from === 'en' ? 'nl' : 'en';
       const result = value === null ? 'wrong' : checkAnswer(value, item[to], to);
       const correctText = displayAnswer(item, to);
-      const sentence = item.type === 'prep' ? (to === 'en' ? item.enSentence : item.nlSentence) : null;
+      const sentence = isSentenceItem(item) ? (to === 'en' ? item.enSentence : item.nlSentence) : null;
 
       const input = $('answerInput');
       input.readOnly = true;
@@ -869,7 +1037,10 @@
         const list = document.createElement('ul');
         mistakes.forEach(({ item }) => {
           const li = document.createElement('li');
-          li.textContent = `${item.en[0]} = ${displayAnswer(item, 'nl')}`;
+          const summary = `${displayAnswer(item, 'en')} = ${displayAnswer(item, 'nl')}`;
+          li.textContent = item.type === 'grammar'
+            ? `${summary} (${item.enSentence.replace(/\*/g, '')})`
+            : summary;
           list.appendChild(li);
         });
         review.append(title, list);

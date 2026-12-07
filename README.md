@@ -18,11 +18,14 @@ Een topo-quiz met dezelfde kaart-en-antwoordenindeling. Tik op een gekleurd land
 
 ## 🇬🇧 English Words
 
-Een woordjestoets Engels ↔ Nederlands (`engels.html`).
+Een woordjestoets Engels ↔ Nederlands (`engels.html`) met leskiezer:
 
-- **Modus:** Woorden, Zinnen (phrases), Voorzetsels van tijd of Alles door elkaar.
+- **Lessen:**
+  - **Song 2 – Azizam** *(Ed Sheeran | Lesson 2, standaard actief)*: Words to know (eten & smaken), Phrases en Grammatica (*It is / They are*, inclusief korte vormen zoals *It's* en *They're*).
+  - **Song 1 – Les 1**: Words to know, Phrases en Voorzetsels van tijd.
+- **Modus:** Woorden, Zinnen (phrases), Grammatica / Voorzetsels van tijd of Alles door elkaar.
 - **Richting:** Door elkaar (standaard), Engels → Nederlands of Nederlands → Engels.
-- Bij **voorzetsels van tijd** zie je de hele zin en vertaal je alleen het gemarkeerde woord.
+- Bij **grammatica / voorzetsels van tijd** zie je de hele zin en vertaal je alleen het gemarkeerde deel.
 - Kleine spelfoutjes worden goed gerekend, met een tip voor de juiste spelling. Foute woorden komen later nog een keer terug.
 
 ## Lokaal starten
