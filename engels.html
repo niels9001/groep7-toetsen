@@ -357,13 +357,10 @@
         Een klein spelfoutje is niet erg: dat telt gewoon als goed! 😊
       </p>
 
-      <h2 class="section-title">1. Kies je les</h2>
-      <div class="option-grid" id="lessonOptions" role="group" aria-label="Kies welke les je wilt oefenen"></div>
-
-      <h2 class="section-title">2. Wat wil je oefenen?</h2>
+      <h2 class="section-title">1. Wat wil je oefenen?</h2>
       <div class="option-grid" id="modeOptions" role="group" aria-label="Kies wat je wilt oefenen"></div>
 
-      <h2 class="section-title">3. Welke kant op?</h2>
+      <h2 class="section-title">2. Welke kant op?</h2>
       <div class="option-grid" id="directionOptions" role="group" aria-label="Kies de vertaalrichting"></div>
 
       <div class="start-row">
@@ -536,80 +533,6 @@
               nl: ['Ze zijn niet'],
               enSentence: '*They are not* greasy.',
               nlSentence: '*Ze zijn niet* vettig.',
-            },
-          ],
-        },
-      },
-      song1: {
-        label: '🎵 Song 1 – Les 1',
-        info: 'Persoonlijkheid & voorzetsels van tijd',
-        words: [
-          { en: ['colour', 'color'], nl: ['kleur'] },
-          { en: ['awkward'], nl: ['ongemakkelijk'] },
-          { en: ['clumsy'], nl: ['onhandig'] },
-          { en: ['messy'], nl: ['slordig', 'rommelig'], nlShow: 'slordig, rommelig' },
-          { en: ['impatient'], nl: ['ongeduldig'] },
-          { en: ['shy'], nl: ['verlegen'] },
-          { en: ['serious'], nl: ['serieus'] },
-          { en: ['talkative'], nl: ['spraakzaam'] },
-          { en: ['patient'], nl: ['geduldig'] },
-          { en: ['surname'], nl: ['achternaam'] },
-          { en: ['country'], nl: ['land'] },
-          { en: ['first name'], nl: ['voornaam'] },
-          { en: ['kind of music'], nl: ['soort muziek'] },
-          { en: ['easy'], nl: ['makkelijk', 'gemakkelijk'] },
-          { en: ['usually'], nl: ['meestal'] },
-          { en: ['keeping secrets', 'keep secrets'], nl: ['geheimen bewaren'] },
-          { en: ['singer'], nl: ['zanger', 'zangeres'] },
-          { en: ['musician'], nl: ['muzikant'] },
-          { en: ['enthusiastic'], nl: ['enthousiast'] },
-        ],
-        phrases: [
-          { en: ['Do you play football?'], nl: ['Speel jij voetbal?'] },
-          { en: ['Do you have any siblings?'], nl: ['Heb je broers of zussen?', 'Heb je broers en zussen?'] },
-          { en: ['What are you good at?'], nl: ['Waar ben je goed in?'] },
-          { en: ['What do you like doing in your free time?'], nl: ['Wat doe jij graag in je vrije tijd?'] },
-          { en: ['What do you want to be when you grow up?'], nl: ['Wat wil je later worden?'] },
-          { en: ['What is your favourite food?'], nl: ['Wat is jouw lievelingseten?'] },
-          { en: ['When is your birthday?'], nl: ['Wanneer ben je jarig?'] },
-          { en: ['Where do you come from?'], nl: ['Waar kom je vandaan?'] },
-        ],
-        extra: {
-          key: 'prepositions',
-          type: 'prep',
-          label: '⏰ Voorzetsels van tijd',
-          infoPrefix: 'Vertaal het dikgedrukte woord',
-          questionPrompt: to => `Vertaal het dikgedrukte woord naar het ${LANG_NAME[to]}:`,
-          items: [
-            {
-              en: ['after'], nl: ['na'],
-              enSentence: 'We can play together *after* lunch.',
-              nlSentence: 'We kunnen *na* de lunch samen spelen.',
-            },
-            {
-              en: ['at'], nl: ['om'],
-              enSentence: 'Let’s meet *at* 2 pm.',
-              nlSentence: 'Laten we *om* 2 uur afspreken.',
-            },
-            {
-              en: ['before'], nl: ['voor'],
-              enSentence: 'Let’s go swimming *before* dinner.',
-              nlSentence: 'Laten we *voor* het avondeten gaan zwemmen.',
-            },
-            {
-              en: ['during'], nl: ['tijdens'],
-              enSentence: 'We can talk *during* our walk home.',
-              nlSentence: 'We kunnen praten *tijdens* onze wandeling naar huis.',
-            },
-            {
-              en: ['on'], nl: ['op'],
-              enSentence: 'I always play football *on* Saturdays.',
-              nlSentence: 'Ik speel altijd voetbal *op* zaterdag.',
-            },
-            {
-              en: ['until', 'till'], nl: ['tot'],
-              enSentence: 'They stayed *until* the end of the concert.',
-              nlSentence: 'Ze bleven *tot* het einde van het concert.',
             },
           ],
         },
@@ -803,10 +726,6 @@
       $('startScreen').classList.remove('hidden');
       $('score').classList.add('hidden');
       $('menuBtn').classList.add('hidden');
-      renderOptions('lessonOptions', LESSONS, () => selectedLesson, key => {
-        selectedLesson = key;
-        renderModeOptions();
-      });
       renderModeOptions();
       renderOptions('directionOptions', DIRECTIONS, () => selectedDirection, key => { selectedDirection = key; });
     }
