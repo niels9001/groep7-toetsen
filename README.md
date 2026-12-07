@@ -4,7 +4,7 @@ Oefentoetsen voor groep 7:
 
 - 🧭 **TopoToets**: https://niels9001.github.io/groep7-toetsen/
 - 🌊 **TopoToets – Zeeën en gebergten**: https://harlekijn-groep7-toetsen.vercel.app/zeeen-en-gebergten.html
-- 🇬🇧 **English Words**: https://niels9001.github.io/groep7-toetsen/engels.html
+- 🇬🇧 **English Words**: https://harlekijn-groep7-toetsen.vercel.app/engels.html
 
 ## 🧭 TopoToets
 
